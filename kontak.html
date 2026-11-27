@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andra | Kontak</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="img/simboldiri.png" width="100px" />
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Tentang</a></li>
+          <li><a href="proyek.html">Proyek</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Kontak!</h1>
+      <p>Silahkan sampaikan pesan anda melalui menu ini.</p>
+      <form>
+        <label for="nama">Nama lengkap</label>
+        <input type="text" id="nama" name="nama" required />
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="nama@mail.com"
+          required
+        />
+
+        <label for="topik">Topik</label>
+        <select id="topik" name="topik" required>
+          <option value="" disabled selected>-- Pilih topik --</option>
+          <option value="kerja">Kerja</option>
+          <option value="pertanyaan">Pertanyaan</option>
+          <option value="lainnya">Lainnya</option>
+        </select>
+
+        <fieldset>
+          <legend>Bisa dihubungi melalui</legend>
+          <label>
+            <input type="radio" name="hubungi" value="email" required />
+            Email
+          </label>
+          <label>
+            <input type="radio" name="hubungi" value="whatsapp" />
+            WhatsApp
+          </label>
+        </fieldset>
+
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="5" required></textarea>
+
+        <label for="konfirm">Apakah anda setuju?</label>
+        <input type="checkbox" id="konfirm" name="konfirm" required />
+
+        <button type="submit">Submit</button>
+      </form>
+    </main>
+    <footer>
+      Copyright
+      <a
+        href="https://github.com/vrndr4"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub</a
+      >
+    </footer>
+  </body>
+</html>
