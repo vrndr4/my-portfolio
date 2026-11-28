@@ -11,8 +11,8 @@ property: value;
 }
 
 :root {
-  --warna-utama: navy;
-  --warna-teks: grey;
+  --warna-utama: saddlebrown;
+  --warna-teks: black;
   --warna-latar: antiquewhite;
   --warna-kartu: white;
   --warna-border: green;
@@ -51,12 +51,22 @@ p {
   font-size: 1.25rem;
 }
 
+.hero h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.25rem;
+}
+
 /* layout */
 
 header {
   position: sticky;
   top: 0; /* ini sama sticky bikin header nempel di atas */
-  background-color: var(--warna-kartu);
+  background-color: rgb(255 255 255 / 0.5); /* putih, 50% transparan */
+
   display: flex;
   justify-content: space-between;
   padding: 16px 32px;
@@ -65,7 +75,7 @@ header {
 }
 
 main {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -149,6 +159,43 @@ section h2 {
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.75rem;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background-color: transparent;
+  border: none;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-foto {
+  width: 300px;
+  max-width: 40%;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 1.125rem;
+  background-color: white;
+  border-radius: var(--radius);
+  transition: transform 0.3s;
+  text-decoration: none;
+}
+
+.hero-button {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.hero button:hover {
+  transform: translateY(-2px);
 }
 
 /* utility */
