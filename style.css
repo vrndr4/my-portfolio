@@ -60,6 +60,25 @@ p {
   font-size: 1.25rem;
 }
 
+.hero-button a {
+  color: var(--warna-utama);
+}
+
+.about-preview h2 {
+  text-align: center;
+}
+
+.about-preview p {
+  text-align: justify;
+  hyphens: auto;
+  font-size: 1.1rem;
+}
+
+.skill,
+.featured-projects h2 {
+  text-align: center;
+}
+
 /* layout */
 
 header {
@@ -92,6 +111,8 @@ nav a {
   text-decoration: none;
   color: var(--warna-utama);
   transition: background-color 0.6s;
+  padding: 8px 16px;
+  border-radius: var(--radius);
 }
 
 nav a:hover,
@@ -147,7 +168,7 @@ section h2 {
 }
 
 .kartu-proyek:hover {
-  transform: translateY(-6px);
+  transform: translateY(-6px); /* ini bikin elevate pas hover */
 }
 
 .badge {
@@ -167,6 +188,7 @@ section h2 {
   gap: 32px;
   background-color: transparent;
   border: none;
+  margin-bottom: 48px;
 }
 
 .hero-text {
@@ -192,10 +214,40 @@ section h2 {
   display: flex;
   gap: 16px;
   margin-top: 24px;
+  transition: transform 0.3s;
 }
 
-.hero button:hover {
-  transform: translateY(-2px);
+/* di hero ada button, jangan cuma .hero-button:hover karena nanti dua duanya naik, harus ada jenisnya*/
+.hero-button a:hover {
+  transform: translateY(-4px);
+}
+
+.about-preview {
+  background-color: transparent;
+  border: none;
+}
+
+.skill {
+  background-color: transparent;
+  border: none;
+}
+
+.skill-list {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  padding: 0;
+}
+
+.skill-list li {
+  background-color: white;
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  transition: transform 0.2s;
+}
+
+.skill-list li:hover {
+  transform: translateY(-4px);
 }
 
 /* utility */
