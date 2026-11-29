@@ -94,6 +94,10 @@ p {
   font-size: 1.3rem;
 }
 
+.organizational-experience {
+  text-align: justify;
+}
+
 /* layout */
 
 header {
@@ -281,7 +285,8 @@ section h2 {
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
-.home-project-card {
+.home-project-card,
+.organization-card {
   display: flex;
   flex: 1 1 250px;
   background-color: var(--warna-kartu);
@@ -291,7 +296,15 @@ section h2 {
   transition: transform 0.2s;
   position: relative;
   gap: 16px;
-  align-items: center;
+  align-items: flex-start;
+  border: none;
+}
+
+.organization-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .home-project-card img {
@@ -308,10 +321,6 @@ section h2 {
 .project-grid {
   display: grid;
   gap: 16px;
-}
-
-.home-project-card {
-  border: none;
 }
 
 .more-button {
@@ -370,11 +379,25 @@ p {
   margin: 0 0 4px;
 }
 
-.organizational-experience img {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  flex-shrink: 0;
+.more-oe {
+  margin-top: 12px; /* nambahin space antara elemen */
+}
+
+.more-oe .btn {
+  background-color: var(--warna-utama);
+  color: white;
+  padding: 6px 16px;
+  font-size: 1rem;
+}
+
+.m-cp-tsa,
+.s-cp-tsa {
+  padding-top: 8px;
+  padding-right: 24px;
+}
+
+.vp-hc-tsa {
+  padding-right: 24px;
 }
 
 /* utility */
