@@ -17,11 +17,13 @@ property: value;
   --warna-kartu: white;
   --warna-border: green;
   --radius: 12px;
+  --font-judul: "Space Grotesk", Arial, sans-serif;
+  --font-teks: "Inter", Arial, sans-serif;
 }
 
 body {
   background-color: var(--warna-latar);
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-teks);
   font-size: 16px;
   line-height: 1.6;
   color: var(--warna-teks);
@@ -31,8 +33,10 @@ body {
 /* tipografi */
 
 h1,
-h2 {
+h2,
+h3 {
   color: var(--warna-utama);
+  font-family: var(--font-judul);
 }
 
 h1 {
@@ -64,19 +68,30 @@ p {
   color: var(--warna-utama);
 }
 
-.about-preview h2 {
-  text-align: center;
-}
-
 .about-preview p {
   text-align: justify;
   hyphens: auto;
   font-size: 1.1rem;
 }
 
-.skill,
-.featured-projects h2 {
+.featured-projects,
+.about-preview,
+.get-in-touch h2 {
   text-align: center;
+}
+
+.skill,
+.organizational-experience h2 {
+  text-align: center;
+}
+
+.hero-about p {
+  text-align: justify;
+  font-size: 1.1rem;
+}
+
+.about-line-accent h2 {
+  font-size: 1.3rem;
 }
 
 /* layout */
@@ -84,8 +99,8 @@ p {
 header {
   position: sticky;
   top: 0; /* ini sama sticky bikin header nempel di atas */
-  background-color: rgb(255 255 255 / 0.5); /* putih, 50% transparan */
-
+  /* background-color: rgb(255 255 255 / 0.5); /* putih, 50% transparan */
+  background-color: var(--warna-kartu);
   display: flex;
   justify-content: space-between;
   padding: 16px 32px;
@@ -94,7 +109,7 @@ header {
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 32px;
 }
@@ -122,7 +137,7 @@ nav a:focus {
 }
 
 nav a:active {
-  background-color: red;
+  background-color: green;
 }
 
 .menu {
@@ -185,7 +200,7 @@ section h2 {
 .hero {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 16px;
   background-color: transparent;
   border: none;
   margin-bottom: 48px;
@@ -206,20 +221,30 @@ section h2 {
   font-size: 1.125rem;
   background-color: white;
   border-radius: var(--radius);
-  transition: transform 0.3s;
+  transition:
+    transform 0.3s,
+    box-shadow 0.2s;
   text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
 .hero-button {
   display: flex;
   gap: 16px;
   margin-top: 24px;
-  transition: transform 0.3s;
+  transition:
+    transform 0.3s,
+    box-shadow 0.2s;
 }
 
 /* di hero ada button, jangan cuma .hero-button:hover karena nanti dua duanya naik, harus ada jenisnya*/
 .hero-button a:hover {
   transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
 .about-preview {
@@ -227,9 +252,12 @@ section h2 {
   border: none;
 }
 
-.skill {
+.skill,
+.get-in-touch,
+.organizational-experience {
   background-color: transparent;
   border: none;
+  justify-content: center;
 }
 
 .skill-list {
@@ -243,11 +271,110 @@ section h2 {
   background-color: white;
   border-radius: var(--radius);
   padding: 12px 28px;
-  transition: transform 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .skill-list li:hover {
   transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
+}
+
+.home-project-card {
+  display: flex;
+  flex: 1 1 250px;
+  background-color: var(--warna-kartu);
+  border: 1px solid var(--warna-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: transform 0.2s;
+  position: relative;
+  gap: 16px;
+  align-items: center;
+}
+
+.home-project-card img {
+  width: 20%;
+  border-radius: 8px;
+}
+
+.featured-projects {
+  display: grid;
+  background-color: transparent;
+  border: none;
+}
+
+.project-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.home-project-card {
+  border: none;
+}
+
+.more-button {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  transition: transform 0.3s;
+  justify-content: center;
+}
+
+.get-in-touch ul {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 0;
+}
+
+.get-in-touch ul {
+  list-style-type: none;
+}
+
+.get-in-touch img {
+  width: 40px;
+}
+
+.hero-about {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: transparent;
+  border: none;
+  margin-bottom: 48px;
+}
+
+.about-line-accent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.about-line-accent ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.interests,
+.education {
+  border-left: 3px solid var(--warna-utama);
+  padding-left: 16px;
+}
+
+.card-text-oe h3,
+p {
+  margin: 0 0 4px;
+}
+
+.organizational-experience img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 /* utility */

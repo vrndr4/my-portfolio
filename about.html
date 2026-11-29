@@ -1,9 +1,15 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Andra | About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -12,98 +18,126 @@
       <nav>
         <ul class="menu">
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">Tentang</a></li>
-          <li><a href="proyek.html">Proyek</a></li>
-          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="proyek.html">Projects</a></li>
+          <li><a href="kontak.html">Contact</a></li>
         </ul>
       </nav>
     </header>
     <main>
-      <h1>Tentang Saya</h1>
-      <p>
-        Halo! Saya adalah seorang mahasiswa yang tertarik di bidang programming.
-        Saya berprestasi dan memiliki reputasi yang baik di lingkungan saya
-        maupun eksternal. Terima kasih!
-      </p>
-      <section>
-        <h2>Hobi Saya</h2>
-        <ul>
-          <li>Basket</li>
-          <li>CTF</li>
-          <li>Programming</li>
-        </ul>
+      <section class="hero-about">
+        <div class="about-intro">
+          <div class="about-paragraph">
+            <h1>More About Me!</h1>
+            <p>
+              I am passionate about solving problems, turning ideas into
+              actionable strategies, and creating meaningful solutions. Through
+              academic projects and organizational experiences, I have developed
+              skills in strategic planning, team collaboration, stakeholder
+              coordination, and analytical thinking. I enjoy connecting business
+              objectives, user needs, and technology to develop practical and
+              impactful solutions. I am committed to continuous learning,
+              embracing new challenges, and contributing to projects that create
+              meaningful value.
+            </p>
+          </div>
+          <div class="about-line-accent">
+            <div class="interests">
+              <h2>Interests</h2>
+              <ul>
+                <li>IT Project Management</li>
+                <li>Cyber Security</li>
+                <li>Front End Development</li>
+              </ul>
+            </div>
+            <div class="education">
+              <h2>Education</h2>
+              <ul>
+                <li>Brawijaya University</li>
+                <li>Information Systems</li>
+                <li>2024 - present</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <img
+          src="img/fotodirijas.png"
+          alt="Andra in a suit."
+          class="about-image"
+        />
       </section>
-      <section>
-        <h2>Perjalanan Belajar</h2>
-        <ol>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JS</li>
-          <li>Frameworks</li>
-        </ol>
-      </section>
-      <section>
-        <h2>Kemampuan</h2>
-        <ul>
-          <li>
-            Sudah bisa
-            <ul>
-              <li>CTF</li>
-              <li>Burp Suite</li>
-            </ul>
-          </li>
-          <li>
-            Dalam perjalanan
-            <ul>
-              <li>Front End</li>
-              <li>Back End</li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <table>
-          <h2>Schedule</h2>
-          <caption>
-            <h3>Schedule</h3>
-          </caption>
-          <thead>
-            <tr>
-              <th>Hari</th>
-              <th>Jam</th>
-              <th>Mata Kuliah</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Senin</td>
-              <td>08.00</td>
-              <td>Manajemen Risiko</td>
-            </tr>
-            <tr>
-              <td>Senin</td>
-              <td>10.00</td>
-              <td>Manajemen Produk</td>
-            </tr>
-            <tr>
-              <td>Senin</td>
-              <td>15.00</td>
-              <td>Manajemen Proyek</td>
-            </tr>
-          </tbody>
-        </table>
+      <section class="organizational-experience">
+        <h2>Organizational Experience</h2>
+        <div class="project-grid">
+          <article class="home-project-card">
+            <img src="img/logo-tsa.png" />
+            <div class="card-text-oe">
+              <h3>Tanoto Scholars Association Brawijaya</h3>
+              <p>
+                <em>Vice President of Human Capital</em>
+              </p>
+            </div>
+          </article>
+          <article class="home-project-card">
+            <img src="img/logo-mw.webp" />
+            <div class="card-text-oe">
+              <h3>Mahasiswa Wirausaha Universitas Brawijaya</h3>
+              <p>
+                <em>
+                  Staff of Human Capital Department, Performance Control
+                  Division
+                </em>
+              </p>
+            </div>
+          </article>
+          <article class="home-project-card">
+            <img src="img/logo-poros-new.webp" />
+            <div class="card-text-oe">
+              <h3>POROS Organization of Open Source FILKOM UB</h3>
+              <p>
+                <em>Cyber Security Division</em>
+              </p>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
+
     <footer>
-      <p>&copy; 2026 Andra</p>
-      <a
-        href="https://github.com/vrndr4"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="highlight"
-        >GitHub</a
-      >
+      <section class="get-in-touch">
+        <ul>
+          <li>
+            <a
+              href="https://github.com/vrndr4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="img/github-icon.svg" alt="Andra's GitHub" />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://instagram.com/andraavirendra"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="img/instagram-logo.webp"
+                alt="Andra's Instagram Handle"
+              />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com/in/jyesthaka"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="img/linkedin-logo.webp" alt="Andra's LinkedIn" />
+            </a>
+          </li>
+        </ul>
+      </section>
     </footer>
   </body>
 </html>

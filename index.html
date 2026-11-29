@@ -1,9 +1,15 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Andra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -12,9 +18,9 @@
       <nav>
         <ul class="menu">
           <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">Tentang</a></li>
-          <li><a href="proyek.html">Proyek</a></li>
-          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="proyek.html">Projects</a></li>
+          <li><a href="kontak.html">Contact</a></li>
         </ul>
       </nav>
     </header>
@@ -58,37 +64,59 @@
           <li>Jira</li>
         </ul>
       </section>
+
       <section class="featured-projects">
         <h2>Featured Projects</h2>
-        <div class="daftar-proyek">
-        <article class="kartu-proyek">
-          <img
-            src="img/cuking-gua.jpg"
-            alt="Landing page personal website"
-            width="100px"
-          />
-          <h2>Website Portfolio</h2>
-          <p>Website yang dibangun dengan HTML dan CSS</p>
-          <a href="#">Detail</a>
-        </article>
+        <div class="project-grid">
+          <article class="home-project-card">
+            <img src="img/cuking-gua.jpg" />
+          </article>
+          <article class="home-project-card">
+            <img src="img/cuking-gua.jpg" />
+          </article>
+          <article class="home-project-card">
+            <img src="img/cuking-gua.jpg" />
+          </article>
+        </div>
+        <div class="more-button">
+          <a href="proyek.html" class="btn">See More!</a>
+        </div>
+      </section>
 
-        <article class="kartu-proyek">
-          <img src="img/cuking-gua.jpg" alt="CTF Write Up" width="100px" />
-          <h2>CTF Write Up</h2>
-          <p>Write up untuk kompetisi Capture the Flag</p>
-          <a href="#">Detail</a>
-        </article>
-
-        <article class="kartu-proyek">
-          <img
-            src="img/cuking-gua.jpg"
-            alt="Dashboard Project Management"
-            width="100px"
-          />
-          <h2>Project Management Dashboard</h2>
-          <p>Dashboard untuk tracking project berbasis IT</p>
-          <a href="#">Detail</a>
-        </article>
+      <section class="get-in-touch">
+        <h2>Let's Get In Touch!</h2>
+        <ul>
+          <li>
+            <a
+              href="https://github.com/vrndr4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="img/github-icon.svg" alt="Andra's GitHub" />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://instagram.com/andraavirendra"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="img/instagram-logo.webp"
+                alt="Andra's Instagram Handle"
+              />
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com/in/jyesthaka"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="img/linkedin-logo.webp" alt="Andra's LinkedIn" />
+            </a>
+          </li>
+        </ul>
       </section>
     </main>
   </body>
