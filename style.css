@@ -11,6 +11,7 @@ property: value;
 }
 
 :root {
+  /* ini yang nanti dipake buat panggil */
   --warna-utama: saddlebrown;
   --warna-teks: black;
   --warna-latar: antiquewhite;
@@ -70,7 +71,7 @@ p {
 
 .about-preview p {
   text-align: justify;
-  hyphens: auto;
+  hyphens: auto; /* nanti kalo melewati batas, otomatis dikasih - buat nyambung kata */
   font-size: 1.1rem;
 }
 
@@ -398,6 +399,74 @@ p {
 
 .vp-hc-tsa {
   padding-right: 24px;
+}
+
+.org-header {
+  background-color: transparent;
+  border: none;
+  display: flex;
+}
+
+.org-header img {
+  width: 240px;
+}
+
+.interests li {
+  list-style-type: none;
+}
+
+.org-roles ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.org-roles {
+  background-color: transparent;
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.org-header {
+  margin: 0 0 8px;
+}
+
+.tsa-documentation {
+  background-color: transparent;
+  border: none;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.event img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.event h3 {
+  margin: 12px 0 4px;
+}
+
+.event {
+  background-color: white;
+  padding: 16px;
+  border-radius: var(--radius);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.event:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
 /* utility */
