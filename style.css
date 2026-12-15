@@ -22,6 +22,14 @@ property: value;
   --font-teks: "Inter", Arial, sans-serif;
 }
 
+body.dark {
+  --warna-latar: #111827;
+  --warna-teks: #d1d5db;
+  --warna-kartu: #1f2937;
+  --warna-utama: #93c5fd;
+  --warna-border: #374151;
+}
+
 body {
   background-color: var(--warna-latar);
   font-family: var(--font-teks);
@@ -151,6 +159,21 @@ nav a:active {
   list-style: none;
   justify-content: flex-end;
   padding: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme-toggle {
+  background-color: transparent;
+  border: 1px solid var(--warna-border);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
 section {
