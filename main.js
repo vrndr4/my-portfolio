@@ -33,6 +33,15 @@ tombolTema.addEventListener("click", () => {
 const tombolMenu = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".menu");
 
+function perbaruiMenu() {
+  if (menu.classList.contains("open")) {
+    tombolMenu.textContent = "✕";
+  } else {
+    tombolMenu.textContent = "☰";
+  }
+}
+
 tombolMenu.addEventListener("click", () => {
   menu.classList.toggle("open");
+  perbaruiMenu();
 });
