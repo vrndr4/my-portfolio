@@ -1,3 +1,4 @@
+// tombolTema = button toggle theme, namanya tombolTema
 const tombolTema = document.querySelector(".theme-toggle");
 
 function perbaruiIkon() {
@@ -26,4 +27,12 @@ tombolTema.addEventListener("click", () => {
   }
 
   perbaruiIkon();
+});
+
+// hamburger
+const tombolMenu = document.querySelector(".menu-toggle");
+const menu = document.querySelector(".menu");
+
+tombolMenu.addEventListener("click", () => {
+  menu.classList.toggle("open");
 });

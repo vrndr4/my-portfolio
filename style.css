@@ -16,13 +16,14 @@ property: value;
   --warna-teks: black;
   --warna-latar: antiquewhite;
   --warna-kartu: white;
-  --warna-border: green;
+  --warna-border: saddlebrown;
   --radius: 12px;
   --font-judul: "Space Grotesk", Arial, sans-serif;
   --font-teks: "Inter", Arial, sans-serif;
 }
 
 body.dark {
+  /* ini settingan dark mode */
   --warna-latar: #111827;
   --warna-teks: #d1d5db;
   --warna-kartu: #1f2937;
@@ -173,6 +174,17 @@ nav {
   border-radius: 999px;
   padding: 6px 10px;
   font-size: 1rem;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: none;
+  background-color: transparent;
+  border: 1px solid var(--warna-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 1.25rem;
+  color: var(--warna-teks);
   cursor: pointer;
 }
 
@@ -499,8 +511,12 @@ p {
 
 @media (max-width: 600px) {
   header {
-    flex-direction: column;
+    flex-direction: row;
     padding: 16px;
+  }
+
+  .menu-toggle {
+    display: block;
   }
 
   main {
@@ -512,6 +528,18 @@ p {
   }
 
   .menu {
-    gap: 16px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background-color: var(--warna-kartu);
+  }
+
+  .menu.open {
+    display: flex;
   }
 }
