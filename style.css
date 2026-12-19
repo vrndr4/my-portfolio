@@ -15,11 +15,13 @@ property: value;
   --warna-utama: saddlebrown;
   --warna-teks: black;
   --warna-latar: antiquewhite;
-  --warna-kartu: white;
+  --warna-kartu: #fdf6ec; /* putih kacau dikit, broken */
   --warna-border: saddlebrown;
+  --warna-sekunder: darkgreen;
   --radius: 12px;
   --font-judul: "Space Grotesk", Arial, sans-serif;
   --font-teks: "Inter", Arial, sans-serif;
+  --warna-pola: rgb(139 69 19 / 0.08);
 }
 
 body.dark {
@@ -29,10 +31,15 @@ body.dark {
   --warna-kartu: #1f2937;
   --warna-utama: #93c5fd;
   --warna-border: #374151;
+  --warna-pola: rgb(255 255 255 / 0.05);
 }
 
 body {
   background-color: var(--warna-latar);
+  background-image:
+    linear-gradient(var(--warna-pola) 1px, transparent 1px),
+    linear-gradient(90deg, var(--warna-pola) 1px, transparent 1px);
+  background-size: 32px 32px;
   font-family: var(--font-teks);
   font-size: 16px;
   line-height: 1.6;
@@ -223,6 +230,7 @@ section h2 {
   padding: 16px;
   transition: transform 0.2s;
   position: relative;
+  border-color: transparent;
 }
 
 .kartu-proyek img {
@@ -267,7 +275,7 @@ section h2 {
   display: inline-block;
   padding: 12px 28px;
   font-size: 1.125rem;
-  background-color: white;
+  background-color: var(--warna-kartu);
   border-radius: var(--radius);
   transition:
     transform 0.3s,
@@ -316,7 +324,7 @@ section h2 {
 }
 
 .skill-list li {
-  background-color: white;
+  background-color: var(--warna-kartu);
   border-radius: var(--radius);
   padding: 12px 28px;
   transition:
@@ -429,7 +437,7 @@ p {
 
 .more-oe .btn {
   background-color: var(--warna-utama);
-  color: white;
+  color: var(--warna-kartu);
   padding: 6px 16px;
   font-size: 1rem;
 }
@@ -499,7 +507,7 @@ p {
 }
 
 .event {
-  background-color: white;
+  background-color: var(--warna-kartu);
   padding: 16px;
   border-radius: var(--radius);
   transition:
@@ -510,6 +518,18 @@ p {
 .event:hover {
   transform: translateY(-6px);
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
+}
+
+.marker {
+  background-color: color-mix(in srgb, var(--warna-sekunder) 30%, transparent);
+  color: inherit;
+}
+
+.about-image {
+  width: 300px;
+  padding-top: 32px;
+  background-color: color-mix(in srgb, var(--warna-utama) 15%, transparent);
+  border-radius: 999px 999px 24px 24px;
 }
 
 /* utility */
