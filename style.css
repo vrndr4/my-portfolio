@@ -26,11 +26,11 @@ property: value;
 
 body.dark {
   /* ini settingan dark mode */
-  --warna-latar: #111827;
-  --warna-teks: #d1d5db;
-  --warna-kartu: #1f2937;
-  --warna-utama: #93c5fd;
-  --warna-border: #374151;
+  --warna-utama: #fdf6ec;
+  --warna-latar: #121000;
+  --warna-teks: antiquewhite;
+  --warna-kartu: #292524;
+  --warna-border: #44403c;
   --warna-pola: rgb(255 255 255 / 0.05);
 }
 
@@ -98,8 +98,10 @@ p {
 }
 
 .skill,
-.organizational-experience h2 {
-  text-align: center;
+.organizational-experience,
+.work-experience,
+h2 {
+  text-align: left;
 }
 
 .hero-about p {
@@ -111,7 +113,8 @@ p {
   font-size: 1.3rem;
 }
 
-.organizational-experience {
+.organizational-experience,
+.work-experience {
   text-align: justify;
 }
 
@@ -310,10 +313,12 @@ section h2 {
 
 .skill,
 .get-in-touch,
-.organizational-experience {
+.organizational-experience,
+.work-experience {
   background-color: transparent;
   border: none;
   justify-content: center;
+  margin: none;
 }
 
 .skill-list {
@@ -344,7 +349,7 @@ section h2 {
   background-color: var(--warna-kartu);
   border: 1px solid var(--warna-border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 16px 32px 16px 16px;
   transition: transform 0.2s;
   position: relative;
   gap: 16px;
@@ -427,7 +432,7 @@ section h2 {
 }
 
 .card-text-oe h3,
-p {
+.card-text-oe p {
   margin: 0 0 4px;
 }
 
@@ -442,14 +447,8 @@ p {
   font-size: 1rem;
 }
 
-.m-cp-tsa,
-.s-cp-tsa {
+.role + .role {
   padding-top: 8px;
-  padding-right: 24px;
-}
-
-.vp-hc-tsa {
-  padding-right: 24px;
 }
 
 .org-header {
@@ -530,6 +529,13 @@ p {
   padding-top: 32px;
   background-color: color-mix(in srgb, var(--warna-utama) 15%, transparent);
   border-radius: 999px 999px 24px 24px;
+}
+
+.experience-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
 }
 
 /* utility */
