@@ -1,41 +1,46 @@
 /*
-selector {
-property: value;
-}
+  Pola dasar CSS:
+  selector {
+    property: value;
+  }
 */
 
-/* reset dan dasar*/
+/* =========================================
+   1. DASAR
+   ========================================= */
 
 * {
   box-sizing: border-box;
 }
 
 :root {
-  /* ini yang nanti dipake buat panggil */
+  /* variabel: dipakai dengan var(--nama) */
   --warna-utama: saddlebrown;
   --warna-teks: black;
   --warna-latar: antiquewhite;
-  --warna-kartu: #fdf6ec; /* putih kacau dikit, broken */
+  --warna-kartu: #fdf6ec;
   --warna-border: saddlebrown;
   --warna-sekunder: darkgreen;
+  --warna-pola: rgb(139 69 19 / 0.08);
   --radius: 12px;
   --font-judul: "Space Grotesk", Arial, sans-serif;
   --font-teks: "Inter", Arial, sans-serif;
-  --warna-pola: rgb(139 69 19 / 0.08);
 }
 
+/* dark mode: aktif kalau <body> punya class "dark" (dipasang lewat JS) */
 body.dark {
-  /* ini settingan dark mode */
   --warna-utama: #fdf6ec;
-  --warna-latar: #121000;
   --warna-teks: antiquewhite;
+  --warna-latar: #121000;
   --warna-kartu: #292524;
   --warna-border: #44403c;
   --warna-pola: rgb(255 255 255 / 0.05);
 }
 
 body {
+  margin: 0;
   background-color: var(--warna-latar);
+  /* pola kotak-kotak: garis mendatar + garis tegak */
   background-image:
     linear-gradient(var(--warna-pola) 1px, transparent 1px),
     linear-gradient(90deg, var(--warna-pola) 1px, transparent 1px);
@@ -44,10 +49,11 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--warna-teks);
-  margin: 0;
 }
 
-/* tipografi */
+/* =========================================
+   2. TIPOGRAFI GLOBAL (berlaku di semua halaman)
+   ========================================= */
 
 h1,
 h2,
@@ -64,72 +70,19 @@ h2 {
   font-size: 1.75rem;
 }
 
-p {
-  color: var(--warna-teks);
-}
-
-.kartu-proyek h2 {
-  font-size: 1.25rem;
-}
-
-.hero h1 {
-  font-size: 2.25rem;
-  line-height: 1.2;
-}
-
-.hero p {
-  font-size: 1.25rem;
-}
-
-.hero-button a {
-  color: var(--warna-utama);
-}
-
-.about-preview p {
-  text-align: justify;
-  hyphens: auto; /* nanti kalo melewati batas, otomatis dikasih - buat nyambung kata */
-  font-size: 1.1rem;
-}
-
-.featured-projects,
-.about-preview,
-.get-in-touch h2 {
-  text-align: center;
-}
-
-.skill,
-.organizational-experience,
-.work-experience,
-h2 {
-  text-align: left;
-}
-
-.hero-about p {
-  text-align: justify;
-  font-size: 1.1rem;
-}
-
-.about-line-accent h2 {
-  font-size: 1.3rem;
-}
-
-.organizational-experience,
-.work-experience {
-  text-align: justify;
-}
-
-/* layout */
+/* =========================================
+   3. LAYOUT
+   ========================================= */
 
 header {
   position: sticky;
-  top: 0; /* ini sama sticky bikin header nempel di atas */
-  /* background-color: rgb(255 255 255 / 0.5); /* putih, 50% transparan */
-  background-color: var(--warna-kartu);
+  top: 0; /* bersama sticky: header menempel di atas saat scroll */
+  z-index: 10; /* makin besar angkanya, makin di depan */
   display: flex;
   justify-content: space-between;
-  padding: 16px 32px;
-  z-index: 10; /* ibarat layer, makin besar angkanya makin di depan */
   align-items: center;
+  padding: 16px 32px;
+  background-color: var(--warna-kartu);
 }
 
 main {
@@ -144,16 +97,33 @@ footer {
   padding: 16px 32px;
 }
 
-/* komponen */
+/* =========================================
+   4. KOMPONEN UMUM (dipakai di banyak halaman)
+   ========================================= */
+
+/* --- Navigasi --- */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+}
 
 nav a {
   text-decoration: none;
   color: var(--warna-utama);
-  transition: background-color 0.6s;
   padding: 8px 16px;
   border-radius: var(--radius);
+  transition: background-color 0.6s;
 }
 
+/* urutan state: hover → focus → active */
 nav a:hover,
 nav a:focus {
   color: var(--warna-kartu);
@@ -161,23 +131,10 @@ nav a:focus {
 }
 
 nav a:active {
-  background-color: green;
+  background-color: var(--warna-sekunder);
 }
 
-.menu {
-  display: flex;
-  gap: 24px;
-  list-style: none;
-  justify-content: flex-end;
-  padding: 0;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
+/* --- Tombol dark mode & hamburger --- */
 .theme-toggle {
   background-color: transparent;
   border: 1px solid var(--warna-border);
@@ -188,7 +145,7 @@ nav {
 }
 
 .menu-toggle {
-  display: none;
+  display: none; /* laptop: disembunyikan, muncul di media query */
   background-color: transparent;
   border: 1px solid var(--warna-border);
   border-radius: 8px;
@@ -198,6 +155,7 @@ nav {
   cursor: pointer;
 }
 
+/* --- Section (gaya kotak bawaan, ditimpa per bagian kalau perlu) --- */
 section {
   background-color: var(--warna-kartu);
   border: 1px solid var(--warna-border);
@@ -209,81 +167,18 @@ section h2 {
   margin-top: 0;
 }
 
-.daftar-proyek {
-  /* display: flex; */
-  /* flex-wrap: wrap; */
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.daftar-proyek img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  object-position: left;
-  border-radius: 8px;
-}
-
-.kartu-proyek {
-  flex: 1 1 250px;
-  background-color: var(--warna-kartu);
-  border: 1px solid var(--warna-border);
-  border-radius: var(--radius);
-  padding: 16px;
-  transition: transform 0.2s;
-  position: relative;
-  border-color: transparent;
-}
-
-.kartu-proyek img {
-  width: 100%;
-  border-radius: 8px;
-}
-
-.kartu-proyek:hover {
-  transform: translateY(-6px); /* ini bikin elevate pas hover */
-}
-
-.badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background-color: var(--warna-utama);
-  color: var(--warna-kartu);
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-}
-
-.hero {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background-color: transparent;
-  border: none;
-  margin-bottom: 48px;
-}
-
-.hero-text {
-  flex: 1;
-}
-
-.hero-foto {
-  width: 300px;
-  max-width: 40%;
-}
-
+/* --- Tombol --- */
 .btn {
   display: inline-block;
   padding: 12px 28px;
   font-size: 1.125rem;
+  color: var(--warna-utama);
   background-color: var(--warna-kartu);
   border-radius: var(--radius);
+  text-decoration: none;
   transition:
     transform 0.3s,
     box-shadow 0.2s;
-  text-decoration: none;
 }
 
 .btn:hover {
@@ -291,34 +186,172 @@ section h2 {
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
+/* --- Badge (relative di kartu + absolute di badge) --- */
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--warna-kartu);
+  background-color: var(--warna-utama);
+}
+
+/* --- Grid & kartu proyek --- */
+.daftar-proyek {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.daftar-proyek img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: left;
+  border-radius: 8px;
+}
+
+.project-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.kartu-proyek {
+  position: relative; /* acuan posisi untuk .badge */
+  padding: 16px;
+  background-color: var(--warna-kartu);
+  border: none;
+  border-radius: var(--radius);
+  transition: transform 0.2s;
+}
+
+.kartu-proyek:hover {
+  transform: translateY(-6px); /* efek terangkat saat hover */
+}
+
+.kartu-proyek h2 {
+  font-size: 1.25rem;
+}
+
+/* --- Kartu horizontal: logo kiri, teks kanan --- */
+.home-project-card,
+.organization-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 32px 16px 16px; /* atas, kanan, bawah, kiri */
+  background-color: var(--warna-kartu);
+  border: none;
+  border-radius: var(--radius);
+  transition: transform 0.2s;
+}
+
+.home-project-card img {
+  width: 20%;
+  border-radius: 8px;
+}
+
+.organization-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain; /* logo utuh, tidak gepeng */
+  flex-shrink: 0; /* logo tidak ikut menyusut */
+}
+
+.card-text-oe h3,
+.card-text-oe p {
+  margin: 0 0 4px;
+}
+
+/* jabatan setelah jabatan lain diberi jarak atas */
+.role + .role {
+  padding-top: 8px;
+}
+
+.more-oe {
+  margin-top: 12px;
+}
+
+.more-oe .btn {
+  padding: 6px 16px;
+  font-size: 1rem;
+  color: var(--warna-kartu);
+  background-color: var(--warna-utama);
+}
+
+/* --- Daftar dengan garis aksen kiri --- */
+.interests,
+.education {
+  border-left: 3px solid var(--warna-utama);
+  padding-left: 16px;
+}
+
+.interests ul,
+.education ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* =========================================
+   5. HALAMAN HOME
+   ========================================= */
+
+/* --- Hero --- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+  background-color: transparent;
+  border: none;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.25rem;
+}
+
+.hero-foto {
+  width: 300px;
+  max-width: 40%;
+}
+
 .hero-button {
   display: flex;
   gap: 16px;
   margin-top: 24px;
-  transition:
-    transform 0.3s,
-    box-shadow 0.2s;
 }
 
-/* di hero ada button, jangan cuma .hero-button:hover karena nanti dua duanya naik, harus ada jenisnya*/
-.hero-button a:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
-}
-
+/* --- About singkat --- */
 .about-preview {
+  text-align: center;
   background-color: transparent;
   border: none;
 }
 
-.skill,
-.get-in-touch,
-.organizational-experience,
-.work-experience {
+.about-preview p {
+  text-align: justify;
+  hyphens: auto; /* kata panjang dipenggal dengan tanda hubung */
+  font-size: 1.1rem;
+}
+
+/* --- Skills --- */
+.skill {
+  text-align: center;
   background-color: transparent;
   border: none;
-  justify-content: center;
-  margin: none;
 }
 
 .skill-list {
@@ -329,9 +362,9 @@ section h2 {
 }
 
 .skill-list li {
+  padding: 12px 28px;
   background-color: var(--warna-kartu);
   border-radius: var(--radius);
-  padding: 12px 28px;
   transition:
     transform 0.2s,
     box-shadow 0.2s;
@@ -342,76 +375,74 @@ section h2 {
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
-.home-project-card,
-.organization-card {
-  display: flex;
-  flex: 1 1 250px;
-  background-color: var(--warna-kartu);
-  border: 1px solid var(--warna-border);
-  border-radius: var(--radius);
-  padding: 16px 32px 16px 16px;
-  transition: transform 0.2s;
-  position: relative;
-  gap: 16px;
-  align-items: flex-start;
-  border: none;
-}
-
-.organization-card img {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.home-project-card img {
-  width: 20%;
-  border-radius: 8px;
-}
-
+/* --- Featured projects --- */
 .featured-projects {
-  display: grid;
+  text-align: center;
   background-color: transparent;
   border: none;
 }
 
-.project-grid {
-  display: grid;
-  gap: 16px;
-}
-
 .more-button {
   display: flex;
+  justify-content: center;
   gap: 16px;
   margin-top: 16px;
-  transition: transform 0.3s;
-  justify-content: center;
+}
+
+/* --- Get in touch --- */
+.get-in-touch {
+  background-color: transparent;
+  border: none;
+}
+
+.get-in-touch h2 {
+  text-align: center;
 }
 
 .get-in-touch ul {
   display: flex;
-  gap: 16px;
   justify-content: center;
+  gap: 16px;
+  list-style: none;
   padding: 0;
-}
-
-.get-in-touch ul {
-  list-style-type: none;
 }
 
 .get-in-touch img {
   width: 40px;
 }
 
+/* =========================================
+   6. HALAMAN ABOUT
+   ========================================= */
+
+/* --- Intro: teks kiri, foto kanan --- */
 .hero-about {
   display: flex;
   align-items: center;
   gap: 16px;
+  margin-bottom: 48px;
   background-color: transparent;
   border: none;
-  margin-bottom: 48px;
 }
 
+.hero-about p {
+  text-align: justify;
+  font-size: 1.1rem;
+}
+
+.about-image {
+  width: 300px;
+  padding-top: 32px;
+  background-color: color-mix(in srgb, var(--warna-utama) 15%, transparent);
+  border-radius: 999px 999px 24px 24px; /* bentuk lengkung di belakang foto */
+}
+
+.marker {
+  background-color: color-mix(in srgb, var(--warna-sekunder) 30%, transparent);
+  color: inherit;
+}
+
+/* --- Interests & Education --- */
 .about-line-accent {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -419,68 +450,53 @@ section h2 {
   margin-top: 32px;
 }
 
-.about-line-accent ul {
-  list-style-type: none;
-  padding: 0;
+.about-line-accent h2 {
+  font-size: 1.3rem;
+}
+
+/* --- Organizational & Work Experience --- */
+.experience-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.organizational-experience,
+.work-experience {
+  text-align: left;
   margin: 0;
-}
-
-.interests,
-.education {
-  border-left: 3px solid var(--warna-utama);
-  padding-left: 16px;
-}
-
-.card-text-oe h3,
-.card-text-oe p {
-  margin: 0 0 4px;
-}
-
-.more-oe {
-  margin-top: 12px; /* nambahin space antara elemen */
-}
-
-.more-oe .btn {
-  background-color: var(--warna-utama);
-  color: var(--warna-kartu);
-  padding: 6px 16px;
-  font-size: 1rem;
-}
-
-.role + .role {
-  padding-top: 8px;
-}
-
-.org-header {
   background-color: transparent;
   border: none;
+}
+
+/* =========================================
+   7. HALAMAN DETAIL ORGANISASI (experience-*.html)
+   ========================================= */
+
+.org-header {
   display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 8px;
+  background-color: transparent;
+  border: none;
 }
 
 .org-header img {
   width: 240px;
 }
 
-.interests li {
-  list-style-type: none;
-}
-
-.org-roles ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.org-header h1 {
+  margin: 0 0 8px;
 }
 
 .org-roles {
-  background-color: transparent;
-  border: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
-}
-
-.org-header {
-  margin: 0 0 8px;
+  background-color: transparent;
+  border: none;
 }
 
 .tsa-documentation {
@@ -494,20 +510,9 @@ section h2 {
   gap: 24px;
 }
 
-.event img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.event h3 {
-  margin: 12px 0 4px;
-}
-
 .event {
-  background-color: var(--warna-kartu);
   padding: 16px;
+  background-color: var(--warna-kartu);
   border-radius: var(--radius);
   transition:
     transform 0.2s,
@@ -519,38 +524,53 @@ section h2 {
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.15);
 }
 
-.marker {
-  background-color: color-mix(in srgb, var(--warna-sekunder) 30%, transparent);
-  color: inherit;
+.event img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.about-image {
-  width: 300px;
-  padding-top: 32px;
-  background-color: color-mix(in srgb, var(--warna-utama) 15%, transparent);
-  border-radius: 999px 999px 24px 24px;
+.event h3 {
+  margin: 12px 0 4px;
 }
 
-.experience-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  align-items: start;
+/* =========================================
+   8. HALAMAN PROJECTS
+   ========================================= */
+
+.project-page h1 {
+  text-align: center;
 }
 
-/* utility */
+/* =========================================
+   9. HALAMAN CONTACT
+   ========================================= */
+
+.isi-contact h1 {
+  text-align: center;
+}
+
+/* =========================================
+   10. UTILITAS (class kecil serba guna)
+   ========================================= */
+
+.text-center {
+  text-align: center;
+}
+
 .highlight {
   background-color: greenyellow;
 }
+
+/* =========================================
+   11. RESPONSIVE (selalu paling akhir)
+   ========================================= */
 
 @media (max-width: 600px) {
   header {
     flex-direction: row;
     padding: 16px;
-  }
-
-  .menu-toggle {
-    display: block;
   }
 
   main {
@@ -559,6 +579,11 @@ section h2 {
 
   footer {
     padding: 16px;
+  }
+
+  /* hamburger: tombol muncul, menu disembunyikan */
+  .menu-toggle {
+    display: block;
   }
 
   .menu {
@@ -575,5 +600,32 @@ section h2 {
 
   .menu.open {
     display: flex;
+  }
+
+  /* layout dua kolom → satu kolom */
+  .hero,
+  .hero-about,
+  .org-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-foto,
+  .about-image {
+    max-width: 70%;
+  }
+
+  .daftar-proyek,
+  .about-line-accent,
+  .experience-columns,
+  .org-roles,
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 }
